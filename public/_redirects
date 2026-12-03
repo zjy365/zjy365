@@ -1,0 +1,4 @@
+/blog / 301
+/blog/* / 301
+/zh/blog / 301
+/zh/blog/* / 301

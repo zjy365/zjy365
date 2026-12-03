@@ -1,6 +1,3 @@
-import { Icons } from "@/components/icons";
-import { HomeIcon } from "lucide-react";
-
 export const DATA = {
   name: "zjy365",
   initials: "zjy",
@@ -10,7 +7,7 @@ export const DATA = {
   description:
     "Developer at Sealos. I build desktop apps, developer tools, and AI-powered products that make everyday work easier.",
   summary:
-    "I’m a full-stack developer at Sealos. I build web, desktop, and mobile apps, and the harnesses that help AI agents get work done.",
+    "I’m a full-stack developer and core contributor to Sealos, an open-source cloud OS on Kubernetes, working on the cloud desktop and core console apps. I build web, desktop, and mobile tools, and the harnesses that help AI agents get work done.",
   avatarUrl: "/avatar.webp",
   skills: [
     "TypeScript",
@@ -26,38 +23,28 @@ export const DATA = {
     "Agent Harness",
     "MCP",
   ],
-  navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-  ],
   contact: {
     email: "peterjingyang@gmail.com",
-    tel: "+123456789",
     social: {
       GitHub: {
         name: "GitHub",
         url: "https://github.com/zjy365",
-        icon: Icons.github,
-        navbar: true,
       },
       X: {
         name: "X",
         url: "https://twitter.com/zjy365",
-        icon: Icons.x,
-        navbar: true,
       },
       email: {
         name: "Send Email",
         url: "mailto:peterjingyang@gmail.com",
-        icon: Icons.email,
-        navbar: false,
       },
     },
   },
-
   work: [
     {
       company: "Sealos (Environment and Computing Co., Ltd.)",
       href: "https://sealos.io",
+      repoUrl: "https://github.com/labring/sealos",
       badges: [],
       location: "Remote",
       title: "Full-stack Developer",
@@ -65,7 +52,7 @@ export const DATA = {
       start: "Oct 2022",
       end: "Present",
       description:
-        "Core contributor to Sealos, a Kubernetes-based cloud operating system (16.5k+ GitHub stars). Designed micro-frontend architecture for cloud desktop environment and built enterprise-grade component library. Developed multiple core applications including application marketplace, database management (DBProvider), application launcher (AppLaunchpad), and scheduled tasks (CronJob).",
+        "Core contributor to Sealos, an open-source cloud OS on Kubernetes. Designed micro-frontend architecture for cloud desktop environment and built enterprise-grade component library. Developed multiple core applications including application marketplace, database management (DBProvider), application launcher (AppLaunchpad), and scheduled tasks (CronJob).",
     },
   ],
   education: [
@@ -98,7 +85,6 @@ export const DATA = {
         {
           type: "Website",
           href: "https://scrollexport.com/",
-          icon: <Icons.globe className="size-3" />,
         },
       ],
       image: "/scrollexport.webp",
@@ -123,12 +109,10 @@ export const DATA = {
         {
           type: "Website",
           href: "https://aster.zjy365.dev/",
-          icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
           href: "https://github.com/zjy365/aster",
-          icon: <Icons.github className="size-3" />,
         },
       ],
       image: "/aster.webp",
@@ -153,7 +137,6 @@ export const DATA = {
         {
           type: "Website",
           href: "https://vfx-ui.com/",
-          icon: <Icons.globe className="size-3" />,
         },
       ],
       image: "/vfx-ui-home.webp",
@@ -161,9 +144,8 @@ export const DATA = {
     },
     {
       title: "Flowmote",
-      href: "https://flowmote.sealosgzg.site/",
       dates: "2026",
-      active: true,
+      active: false,
       description:
         "A local-first mobile control plane for Codex and CLI agents. Start, monitor, approve, and continue coding runs from a phone while code and execution stay on a Mac.",
       technologies: [
@@ -248,7 +230,6 @@ export const DATA = {
         {
           type: "Source",
           href: "https://github.com/zjy365/gh-explorer",
-          icon: <Icons.github className="size-3" />,
         },
       ],
       image: "/gh-explorer.webp",
@@ -256,9 +237,8 @@ export const DATA = {
     },
     {
       title: "LinkedIn Formatter",
-      href: "https://www.linkedinformatter.dev",
       dates: "2025",
-      active: true,
+      active: false,
       description:
         "A small AI tool for turning rough ideas into clearer, better-formatted LinkedIn posts.",
       technologies: [
@@ -274,9 +254,8 @@ export const DATA = {
     },
     {
       title: "CodoflyAI",
-      href: "https://www.codofly.com/",
       dates: "2024",
-      active: true,
+      active: false,
       description:
         "An AI SaaS starter with authentication, billing, and deployment primitives for shipping production applications faster.",
       technologies: [

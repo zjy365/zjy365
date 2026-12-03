@@ -1,57 +1,25 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance for working in the `zjy365` portfolio repository (`https://zjy365.dev`).
 
 ## Development Commands
 
-- `pnpm dev` or `npm run dev` - Start development server
-- `pnpm build` or `npm run build` - Build for production 
-- `pnpm start` or `npm run start` - Start production server
-- `pnpm lint` or `npm run lint` - Run ESLint
+- `pnpm dev` - Start Next.js development server
+- `pnpm build` - Build static export (`output: 'export'`) into `out/`
+- `pnpm start` - Start Next.js production server (when not serving static `out/`)
+- `pnpm lint` - Run ESLint (`eslint-config-next/core-web-vitals`)
+- `pnpm exec tsc --noEmit` - Run TypeScript type check
 
 ## Project Architecture
 
-This is a personal portfolio website built with Next.js 14 using the App Router architecture. The project uses a modern tech stack with TypeScript, Tailwind CSS, and shadcn/ui components.
+Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **CSS Modules** (Fold design system), statically exported for Cloudflare Pages. Legacy `/blog*` and `/zh/blog*` URLs redirect 301 to `/` via `public/_redirects`.
 
-### Key Architecture Patterns
+### Key Files & Structure
 
-**Data-driven Design**: The entire portfolio content is centralized in `/src/data/resume.tsx` as a single DATA object containing:
-- Personal information (name, location, description)
-- Social links and navigation structure  
-- Work experience, education, projects, and hackathons
-- Skills and contact information
-
-**Component Structure**:
-- `/src/components/ui/` - shadcn/ui base components (Button, Card, Avatar, etc.)
-- `/src/components/magicui/` - Custom animated UI components (BlurFade, Dock)
-- `/src/components/` - Portfolio-specific components (ProjectCard, ResumeCard, HackathonCard)
-
-**Content Management**:
-- Blog posts are MDX files in `/content/` directory
-- Blog data handling in `/src/data/blog.ts` with gray-matter for frontmatter parsing
-- MDX rendering with rehype-pretty-code for syntax highlighting using Shiki
-
-**Styling System**:
-- Tailwind CSS with custom design system variables in `globals.css`
-- Dark/light theme support via next-themes
-- CSS variables for consistent theming across components
-- shadcn/ui component system with "new-york" style variant
-
-### Tech Stack Integration
-
-- **Next.js 14**: App Router, TypeScript, React Server Components
-- **UI Framework**: shadcn/ui components with Radix UI primitives
-- **Styling**: Tailwind CSS with custom design tokens
-- **Animations**: Framer Motion for page transitions and component animations
-- **Content**: MDX with rehype plugins for enhanced markdown rendering
-- **Icons**: Lucide React for consistent iconography
-
-### File Structure Patterns
-
-- `src/app/` - Next.js App Router pages and layouts
-- `src/components/` - Reusable React components organized by function
-- `src/data/` - Static data and content management
-- `src/lib/` - Utility functions and shared logic
-- `content/` - MDX blog posts with frontmatter metadata
-
-The codebase follows a clean separation between data, presentation, and logic, making it easy to update content without touching component code.
+- `src/app/fonts.ts` - Self-hosted Google Fonts (`Instrument_Serif`, `Manrope`, `IBM_Plex_Mono`) exposed as CSS variables `--font-fold-serif`, `--font-fold-sans`, `--font-fold-mono`.
+- `src/app/layout.tsx` - Root layout, metadata, OpenGraph/Twitter defaults (`public/og-image.png`), and analytics (`src/components/analytics.tsx`).
+- `src/app/page.tsx` & `src/app/page.module.css` - Fold portfolio homepage and `Person` JSON-LD.
+- `src/app/project-samples.tsx` - Client `FeaturedWork` component managing active project note, WAI-ARIA paper-sample tabs, pointer tilt, and Framer Motion `SignatureClip`.
+- `src/data/resume.tsx` - Source of truth for identity (`zjy365`), contact links, and projects.
+- `public/_redirects` - Cloudflare Pages 301 redirects for legacy blog routes.
+- `PRODUCT.md` & `DESIGN.md` - Product boundaries and Fold design specification.

@@ -1,31 +1,33 @@
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
-import "./globals.css";
 import { Analytics } from "@/components/analytics";
+import { DATA } from "@/data/resume";
+import type { Metadata } from "next";
+import { foldMono, foldSans, foldSerif } from "./fonts";
+import "./globals.css";
 
-const fontSans = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+const SITE_TITLE = "zjy365 — Developer & Builder";
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: SITE_TITLE,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
   openGraph: {
-    title: `${DATA.name}`,
+    title: SITE_TITLE,
     description: DATA.description,
     url: DATA.url,
-    siteName: `${DATA.name}`,
+    siteName: DATA.name,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "zjy365 — Small tools. Real problems.",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -39,12 +41,10 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
     card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
+    title: SITE_TITLE,
+    description: DATA.description,
+    images: ["/og-image.png"],
   },
 };
 
@@ -54,18 +54,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable
-        )}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            {children}
-          </TooltipProvider>
-        </ThemeProvider>
+    <html
+      lang="en"
+      className={`${foldSerif.variable} ${foldSans.variable} ${foldMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-white text-[#1b1b1b] antialiased">
+        {children}
         <Analytics />
       </body>
     </html>
